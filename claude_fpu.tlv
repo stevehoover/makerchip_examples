@@ -50,7 +50,23 @@
    // IEEE 754 Single-Precision Floating-Point Unit (FPU)
    // Educational implementation demonstrating floating-point arithmetic
    // and modern pipeline microarchitecture with comprehensive visualization
-   
+
+   // TODO: Known bugs (found in review, not yet fixed; a corrected bfloat16 add/sub/mul pipeline is in
+   //       https://github.com/stevehoover/tt-bf16-clkgate, src/project.tlv):
+   //   - Only add/sub is implemented. mul, div, sqrt, compare and convert are placeholders producing 0.
+   //   - Add carries are lost: $large_mant_grs puts the hidden bit at [26], its MSB, leaving no carry bit, so
+   //     $carry_out (and $arith_negative, for subtraction) test the hidden bit instead.
+   //   - $sticky_bit is always 0: $shift_mask selects the low bits of $small_mant_extended, which are all zero.
+   //   - Operands are ordered by exponent only ($a_larger), so with equal exponents and |b| > |a|, the result's
+   //     sign is wrong (e.g. -2.0 + 3.0 = -1.0). Order by magnitude ({exp, mant}) instead.
+   //   - $exp_underflow is never set ($exp_overflow includes $exp_adjust[8]), and a result exponent of 0 isn't
+   //     treated as underflow.
+   //   - A normalization exponent overflow ($final_exp of 8'hFF) produces NaN, not infinity, unless rounding
+   //     carried ($final_overflow).
+   //   - Exact zero from x - x takes the larger operand's sign, rather than +0 (for round to nearest).
+   //   - Subnormals use exponent 0 rather than 1 in $exp_diff.
+   //   - The checker accepts any normal result for a normal expected result, so it misses these.
+
    // Include fundamentals library for assertions
    m4_include_lib(https://raw.githubusercontent.com/TL-X-org/tlv_lib/3543cfd9d7ef9ae3b1e5750614583959a672084d/fundamentals_lib.tlv)
 
