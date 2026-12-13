@@ -339,6 +339,21 @@ const examples = [
     }
   },
   {
+    key: "snakes_and_ladders_tlv",
+    file: "snakes_and_ladders_tlv.tlv",
+    title: "snakes_and_ladders_tlv.tlv",
+    desc: "The same game, with the engine rewritten in idiomatic TL-Verilog.",
+    media: "viz_thumbs/snakes_and_ladders_tlv.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 2, endCyc: 40,
+      cyclesPerSecond: 4,
+      interCycleAnimation: false,
+      note: "Same settings as snakes_and_ladders."
+    }
+  },
+  {
     key: "neural_network_viz",
     file: "neural_network_viz.tlv",
     title: "neural_network_viz.tlv",
@@ -429,6 +444,140 @@ const examples = [
       interCycleAnimation: false,
       note: "fit-relative whole-design fit; UW ECE755 course example. Captures a set of random input values and visualizes their flow through a node-based pipeline. Static VIZ, 1 frame/cycle."
     }
+  },
+  {
+    key: "CS150_Katz_Fall2000_LiveSlides",
+    file: "live_doc/CS150_Katz_Fall2000_LiveSlides.tlv",
+    title: "live_doc/CS150_Katz_Fall2000_LiveSlides.tlv",
+    desc: "Live Doc: a whole lecture slide deck (Katz, UC Berkeley CS 150), extracted at runtime from the published PDF, with its FSM slides animated by live simulation.",
+    media: "viz_thumbs/CS150_Katz_Fall2000_LiveSlides.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      note: "Not a VIZ recording: converted from a hand-made 1920x1080 screen recording (slide-by-slide pans, then zoom out to the whole deck). Cropped to x 140-1780 (the deck's width), padded with white to 1.4 aspect, scaled to 350x250, 24 fps."
+    }
+  },
+  {
+    key: "pong",
+    file: "pong.tlv",
+    title: "pong.tlv",
+    desc: "A self-playing game of Pong. Two AI paddles rally, and occasionally miss.",
+    media: "viz_thumbs/pong.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 0, endCyc: 300,
+      cyclesPerSecond: 20,
+      interCycleAnimation: false,
+      note: "fit-relative whole-design fit; court + score fill the frame. Ball moves per cycle; the range includes a point scored."
+    }
+  },
+  {
+    key: "tetris",
+    file: "tetris.tlv",
+    title: "tetris.tlv",
+    desc: "Tetris, played by a random \"player\".",
+    media: "viz_thumbs/tetris.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 0, endCyc: 200,
+      cyclesPerSecond: 10,
+      interCycleAnimation: false,
+      note: "fit-relative whole-design fit; the tall board is height-limited (zooming would crop the spawn area). Whole 200-cycle simulation."
+    }
+  },
+  {
+    key: "fft8_viz",
+    file: "fft8_viz.tlv",
+    title: "fft8_viz.tlv",
+    desc: "An 8-point radix-2 FFT. A cosine input sweeps frequency, and the spectral peak hops across the output bins.",
+    media: "viz_thumbs/fft8_viz.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 0, endCyc: 60,
+      cyclesPerSecond: 6,
+      interCycleAnimation: false,
+      note: "fit-relative whole-design fit; input waveform, butterfly network, and magnitude spectrum. k advances every 12 cycles, so 0-60 is one full sweep (k = 1..4, 0)."
+    }
+  },
+  {
+    key: "fir_moving_average_viz",
+    file: "fir_moving_average_viz.tlv",
+    title: "fir_moving_average_viz.tlv",
+    desc: "An 8-tap moving-average FIR filter smoothing a noisy sine wave.",
+    media: "viz_thumbs/fir_moving_average_viz.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 20, endCyc: 140,
+      cyclesPerSecond: 12,
+      scale: 1.38, focus: { x: 0, y: -0.23 },
+      interCycleAnimation: false,
+      note: "The whole-design fit leaves the lower half empty, so zoomed onto the waveform panel. Scrolling noisy-input vs. filtered-output traces."
+    }
+  },
+  {
+    key: "sin_cordic",
+    file: "sin_cordic.tlv",
+    title: "sin_cordic.tlv",
+    desc: "Sine and cosine by CORDIC (16 rotation stages), sweeping the angle around the unit circle.",
+    media: "viz_thumbs/sin_cordic.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 10, endCyc: 73,
+      cyclesPerSecond: 8,
+      interCycleAnimation: false,
+      note: "fit-relative whole-design fit; unit circle + sine plot. 64 cycles per revolution, so the clip loops seamlessly."
+    }
+  },
+  {
+    key: "pi_leibniz_viz",
+    file: "pi_leibniz_viz.tlv",
+    title: "pi_leibniz_viz.tlv",
+    desc: "Approximating pi in fixed-point hardware with the Leibniz series.",
+    media: "viz_thumbs/pi_leibniz_viz.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 0, endCyc: 200,
+      cyclesPerSecond: 20,
+      scale: 1.38, focus: { x: 0, y: -0.2 },
+      interCycleAnimation: false,
+      note: "The whole-design fit leaves the lower half empty, so zoomed onto the panel. Estimate converges toward pi; one term per cycle."
+    }
+  },
+  {
+    key: "uvm_alu_viz",
+    file: "uvm/uvm_alu_viz.tlv",
+    title: "uvm/uvm_alu_viz.tlv",
+    desc: "A UVM testbench verifying a TL-Verilog ALU pipeline, with Visual Debug. The scoreboard catches an injected multiplier bug.",
+    media: "viz_thumbs/uvm_alu_viz.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 40, endCyc: 92,
+      cyclesPerSecond: 4,
+      interCycleAnimation: false,
+      note: "fit-relative whole-design fit; UVM components, interface, and pipeline. Includes both scoreboard mismatches (cycles 52, 64) and ends at 'TEST FAILED' (the intended outcome with INJECT_BUG = 1)."
+    }
+  },
+  {
+    key: "hotwright_mandelbrot",
+    file: "hotwright_mandelbrot.tlv",
+    title: "hotwright_mandelbrot.tlv",
+    desc: "A floating-point Mandelbrot engine generated by HotWright, checked against a JavaScript reference, with VIZ added by Claude.",
+    media: "viz_thumbs/hotwright_mandelbrot.mp4",
+    preferredFormat: "mp4",
+    capture: {
+      mode: "fit-relative",
+      startCyc: 0, endCyc: 3620,
+      cyclesPerSecond: 120,
+      scale: 1.48, focus: { x: -0.166, y: -0.236 },
+      interCycleAnimation: false,
+      note: "Zoomed onto the hardware and reference images. Recorded in six ~600-cycle chunks at 240 cycles/s (the recorder renders every cycle and caps at 2000 frames), then joined with ffmpeg: cycles 0-400 and 2950-3620 only (cutting the long stall on the max-iteration pixel), played at 120 cycles/s, 24 fps, with a 2s hold on the finished image."
+    }
   }
 ];
 
@@ -441,10 +590,10 @@ const closeInline = document.getElementById("close-inline");
 const popoutInline = document.getElementById("popout-inline");
 
 const RAW_BASE = "https://raw.githubusercontent.com/stevehoover/makerchip_examples/master/";
-const MAKERCHIP_BASE = "https://www.makerchip.com/sandbox?code_url=";
+const MAKERCHIP_BASE = "https://makerchip.com/ide#code_url=";
 
 function makerchipUrlFor(file) {
-  return `${MAKERCHIP_BASE}${encodeURIComponent(`${RAW_BASE}${file}`)}`;
+  return `${MAKERCHIP_BASE}${RAW_BASE}${file}`;
 }
 
 function openInline(ex) {
