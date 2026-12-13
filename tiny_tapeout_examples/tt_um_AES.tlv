@@ -988,7 +988,7 @@ module top(input logic clk, input logic reset, input logic [31:0] cyc_cnt, outpu
    assign ui_in = 8'b00000001;
    m5_if_neq(m5_target, FPGA, ['assign uio_in = 8'b0;'])
    logic ena = 1'b0;
-   logic rst_n = ! reset;
+   wire rst_n = ! reset;
    
    // Instantiate the Tiny Tapeout module.
    m5_user_module_name tt(.*);

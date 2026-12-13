@@ -73,7 +73,7 @@ module top(input logic clk, input logic reset, input logic [31:0] cyc_cnt, outpu
    // Drive inputs.
    
    logic ena = 1'b0;
-   logic rst_n = ! reset;
+   wire rst_n = ! reset;
    assign tb_uio_in = 8'b0;
    
    // Drive tb_ui_in.

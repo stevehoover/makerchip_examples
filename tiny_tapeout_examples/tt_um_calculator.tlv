@@ -60,7 +60,7 @@ module top(input wire clk, input wire reset, input wire [31:0] cyc_cnt, output w
    assign ui_in = r[7:0];
    assign uio_in = r[15:8];
    logic ena = 1'b0;
-   logic rst_n = ! reset;
+   wire rst_n = ! reset;
    
    // Instantiate the Tiny Tapeout module.
    tt_um_calculator tt(.*);

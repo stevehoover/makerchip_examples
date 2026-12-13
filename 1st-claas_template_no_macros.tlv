@@ -10,9 +10,9 @@
 
 
 m4_makerchip_module
-   logic [511:0] in_data = {2{RW_rand_vect[255:0]}};
-   logic in_avail = ^ RW_rand_vect[7:0];
-   logic out_ready = ^ RW_rand_vect[15:8];
+   wire [511:0] in_data = {2{RW_rand_vect[255:0]}};
+   wire in_avail = ^ RW_rand_vect[7:0];
+   wire out_ready = ^ RW_rand_vect[15:8];
    
    XXX_kernel kernel (
          .clk(clk),

@@ -40,25 +40,21 @@
    m4_define(M4_VIZ_FONT_SIZE, 10)
    m4_define(M4_VIZ_LINE_SIZE, 15)
 
-   function fixed_mul (v1, v2);
-      logic [M4_FIXED_RANGE] fixed_mul;
-      logic [M4_FIXED_RANGE] v1, v2;
+   function logic [M4_FIXED_RANGE] fixed_mul (input logic [M4_FIXED_RANGE] v1, v2);
       logic [M4_FIXED_INT_WIDTH-1:0] drop_bits;
       logic [M4_FIXED_FRAC_WIDTH-1:0] insignificant_bits;
       {fixed_mul[M4_FIXED_SIGN_BIT], drop_bits, fixed_mul[M4_FIXED_UNSIGNED_RANGE], insignificant_bits} =
          {v1[M4_FIXED_SIGN_BIT] ^ v2[M4_FIXED_SIGN_BIT], ({{M4_FIXED_UNSIGNED_WIDTH{1'b0}}, v1[M4_FIXED_UNSIGNED_RANGE]} * {{M4_FIXED_UNSIGNED_WIDTH{1'b0}}, v2[M4_FIXED_UNSIGNED_RANGE]})};
    endfunction;
 
-   function fixed_add (v1, v2, sub);
-      logic [M4_FIXED_RANGE] v1, v2, binary_v2, fixed_add;
-      logic sub;
+   function logic [M4_FIXED_RANGE] fixed_add (input logic [M4_FIXED_RANGE] v1, v2, input logic sub);
+      logic [M4_FIXED_RANGE] binary_v2;
       binary_v2 = fixed_to_binary(v1) +
                   fixed_to_binary({v2[M4_FIXED_SIGN_BIT] ^ sub, v2[M4_FIXED_SIGN_BIT-1:0]});
       fixed_add = binary_to_fixed(binary_v2);
    endfunction;
 
-   function fixed_to_binary (f);
-      logic [M4_FIXED_RANGE] f, fixed_to_binary;
+   function logic [M4_FIXED_RANGE] fixed_to_binary (input logic [M4_FIXED_RANGE] f);
       fixed_to_binary =
          f[M4_FIXED_SIGN_BIT]
             ? // Flip non-sign bits and add one. (Adding one is insignificant, so we save hardware and don't do it.)
@@ -66,16 +62,13 @@
             : f;
    endfunction;
 
-   function binary_to_fixed (b);
-      logic [M4_FIXED_RANGE] binary_to_fixed, b;
+   function logic [M4_FIXED_RANGE] binary_to_fixed (input logic [M4_FIXED_RANGE] b);
       // The conversion is symmetric.
       binary_to_fixed = fixed_to_binary(b);
    endfunction;
                                   
-   function real_to_fixed (r);
-      logic [M4_FIXED_RANGE] real_to_fixed;
+   function logic [M4_FIXED_RANGE] real_to_fixed (input real r);
       logic [63:0] b;
-      real r;
       b[63:0] = $realtobits(r);
       real_to_fixed = {b[63], {1'b1, b[51:53-M4_FIXED_UNSIGNED_WIDTH]} >> (-(b[62:52] - 1023) + M4_FIXED_INT_WIDTH - 1)};
    endfunction;
