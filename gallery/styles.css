@@ -98,6 +98,7 @@ main {
   box-shadow: 0 14px 34px rgba(2, 8, 15, 0.45);
   display: grid;
   grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);  /* keep long titles from widening the card */
 }
 
 .media-wrap {
@@ -138,6 +139,8 @@ main {
 h2 {
   margin: 0;
   font-size: 1.1rem;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .status {

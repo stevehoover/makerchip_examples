@@ -37,21 +37,6 @@ const examples = [
     }
   },
   {
-    key: "life_viz",
-    file: "life_viz.tlv",
-    title: "life_viz.tlv",
-    desc: "Conway's Game of Life.",
-    media: "viz_thumbs/life_viz.mp4",
-    preferredFormat: "mp4",
-    capture: {
-      startCyc: 0, endCyc: 20,
-      cyclesPerSecond: 4,
-      scale: 0.417, focus: { x: 0, y: 0 },
-      interCycleAnimation: false,
-      note: "Square Game-of-Life grid fills height; discrete state per cycle."
-    }
-  },
-  {
     key: "sort_viz",
     file: "sort_viz.tlv",
     title: "sort_viz.tlv",
@@ -327,7 +312,7 @@ const examples = [
     key: "snakes_and_ladders",
     file: "snakes_and_ladders.tlv",
     title: "snakes_and_ladders.tlv",
-    desc: "The classic board game implemented in one shot.",
+    desc: "The classic board game, implemented in one shot, in plain Verilog.",
     media: "viz_thumbs/snakes_and_ladders.mp4",
     preferredFormat: "mp4",
     capture: {
@@ -336,21 +321,6 @@ const examples = [
       cyclesPerSecond: 4,
       interCycleAnimation: false,
       note: "fit-relative whole-design fit; 10x10 board (snakes/ladders) + 'Game status' panel (aspect ~1.4) fills the frame. Two tokens advance one move/cycle -> range 2-40 shows the race progress."
-    }
-  },
-  {
-    key: "snakes_and_ladders_tlv",
-    file: "snakes_and_ladders_tlv.tlv",
-    title: "snakes_and_ladders_tlv.tlv",
-    desc: "The same game, with the engine rewritten in idiomatic TL-Verilog.",
-    media: "viz_thumbs/snakes_and_ladders_tlv.mp4",
-    preferredFormat: "mp4",
-    capture: {
-      mode: "fit-relative",
-      startCyc: 2, endCyc: 40,
-      cyclesPerSecond: 4,
-      interCycleAnimation: false,
-      note: "Same settings as snakes_and_ladders."
     }
   },
   {
@@ -629,7 +599,7 @@ for (const ex of examples) {
   const inlineBtn = node.querySelector(".inline-btn");
   const ideBtn = node.querySelector(".ide-btn");
 
-  title.textContent = ex.title;
+  title.textContent = ex.title.replaceAll("/", "/\u200B");  // Allow line breaks after path separators.
   desc.textContent = ex.desc;
   mcLink.href = makerchipUrlFor(ex.file);
   inlineBtn.addEventListener("click", () => openInline(ex));
