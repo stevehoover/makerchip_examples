@@ -13,7 +13,7 @@
    //             alongside the interface and pipeline.
    //
    // Set INJECT_BUG (below) to 0 to fix the DUT.
-   // Requires Verilator 5.052+ (UVM support). See mono issues/051.
+   // Requires Verilator 5.052+ (UVM support), and the Z3 solver for constraints.
    // ==========================================================================
 \SV
    // The UVM 2020-3.2 library, preprocessed for use without DPI.
@@ -55,6 +55,11 @@
       rand logic [7:0] a, b;
       logic [7:0]      id;
       logic [15:0]     result;
+      // Operands are biased toward corner values (a quarter of the time).
+      constraint c_corners {
+         a dist {8'd0 := 1, 8'd1 := 1, 8'd255 := 1, [8'd2:8'd254] :/ 9};
+         b dist {8'd0 := 1, 8'd1 := 1, 8'd255 := 1, [8'd2:8'd254] :/ 9};
+      }
       `uvm_object_utils(alu_item)
       function new(string name = "alu_item");
          super.new(name);
@@ -64,7 +69,7 @@
       endfunction
    endclass
 
-   // Random operations, with operands biased toward corner values.
+   // Random operations.
    class alu_sequence extends uvm_sequence #(alu_item);
       `uvm_object_utils(alu_sequence)
       int unsigned num_items = 60;
@@ -72,13 +77,10 @@
          super.new(name);
       endfunction
       virtual task body();
-         logic [7:0] corners [3] = '{8'd0, 8'd1, 8'd255};
          for (int i = 0; i < num_items; i++) begin
             alu_item item = alu_item::type_id::create("item");
             start_item(item);
             if (item.randomize() == 0) `uvm_fatal("SEQ", "Randomization failed")
-            if ($urandom_range(0, 3) == 0) item.a = corners[$urandom_range(0, 2)];
-            if ($urandom_range(0, 3) == 0) item.b = corners[$urandom_range(0, 2)];
             item.id = i[7:0];
             finish_item(item);
          end
